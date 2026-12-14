@@ -1,0 +1,497 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DEBT TRAP: Escape Your Debt</title>
+<meta name="claude:search" content="An animated neon board game about debt, income and repayment for 2 to 4 players. Roll dice around a 30-space board, draw a random Career Card, then Debt, Repayment, Challenge and special-space cards (Lucky Draw, Jackpot, Jail Time, Financial Emergency, Second Chance) over a chosen 1 to 3 laps of the board, with sound effects and music. Includes a How to Play guide and a live Financial Record Sheet that logs every income, expense, loan and repayment. Similar to Monopoly or Game of Life.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg1:#1a0b3d;--bg2:#0b1d4a;--tx:#fff;--mut:#b9b4e6;--pan:rgba(255,255,255,.09);--red:#ff3b6b;--blue:#31a8ff;--grn:#2ee59d;--gold:#ffd23f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#10062b;--bg2:#06122e;--pan:rgba(255,255,255,.07)}}
+:root[data-theme="dark"]{--bg1:#10062b;--bg2:#06122e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0,var(--bg1),var(--bg2) 70%) fixed;color:var(--tx);font-family:"Trebuchet MS",system-ui,sans-serif;padding:12px}
+h1{font-family:Impact,"Arial Black",sans-serif;text-align:center;font-size:clamp(28px,7vw,54px);margin:6px 0;letter-spacing:2px;background:linear-gradient(90deg,var(--gold),var(--red),var(--blue),var(--grn));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:300%;animation:slide 6s linear infinite}
+@keyframes slide{to{background-position:300% 0}}
+.sub{text-align:center;color:var(--mut);margin:0 0 12px}
+.wrap{max-width:760px;margin:0 auto}
+.panel{background:var(--pan);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;backdrop-filter:blur(6px)}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 16px;color:#1a0b3d;background:linear-gradient(135deg,var(--gold),#ff9f1c);cursor:pointer;box-shadow:0 4px 0 #b36b00;transition:transform .1s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #b36b00}
+button:disabled{opacity:.5;cursor:default}
+.ghost{background:var(--pan);color:var(--tx);box-shadow:none;border:1px solid rgba(255,255,255,.25)}
+input{font:inherit;padding:8px;border-radius:8px;border:1px solid #fff4;background:#0006;color:#fff;width:100%}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.pcount button{flex:1}
+.pcount .on{outline:3px solid #fff}
+.board{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(7,1fr);gap:3px;aspect-ratio:10/7;margin-top:8px;padding:6px;border-radius:20px;background:radial-gradient(circle at 50% 50%,#2a1468,#0c0630);border:3px solid var(--gold);box-shadow:0 0 25px #ffd23f88,0 0 60px #7a3cff66}
+.c{border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;font-size:clamp(9px,2.4vw,16px);font-weight:800;flex-wrap:wrap;overflow:hidden;box-shadow:inset 0 -3px 0 #0004}
+.c.r{background:linear-gradient(145deg,#ff7a9c,#c4123f);box-shadow:inset 0 -3px 0 #0004,0 0 8px #ff3b6b99}.c.b{background:linear-gradient(145deg,#7fcaff,#1259c4);box-shadow:inset 0 -3px 0 #0004,0 0 8px #31a8ff99}.c.g{background:linear-gradient(145deg,#8bffcf,#0d9a63);color:#053;box-shadow:inset 0 -3px 0 #0004,0 0 8px #2ee59d99}.c.s{background:linear-gradient(145deg,#fff08a,#ff8a00);color:#432;box-shadow:0 0 14px var(--gold)}
+.c em{position:absolute;bottom:1px;font-size:clamp(5px,1.5vw,9px);font-style:normal;letter-spacing:.5px;opacity:.9}.c .ic{font-size:clamp(12px,3.6vw,24px);filter:drop-shadow(0 2px 2px #0006);margin-bottom:5px}
+.c.on{transform:scale(1.15);z-index:2;box-shadow:0 0 16px #fff,inset 0 0 10px #fff9}
+.c::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,#fff6 50%,transparent 60%);transform:translateX(-130%);animation:shine 4s infinite}@keyframes shine{to{transform:translateX(130%)}}
+.c i{position:absolute;top:1px;left:3px;font-size:8px;opacity:.6;font-style:normal}
+.tok{font-size:clamp(11px,3.4vw,22px);animation:bob .8s ease-in-out infinite;filter:drop-shadow(0 2px 2px #000a)}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.mid{grid-area:2/2/7/10;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;min-height:0;border:3px solid transparent;background:linear-gradient(#1c0f45,#12093a) padding-box,conic-gradient(from var(--a,0deg),#ff3b6b,#ffd23f,#2ee59d,#31a8ff,#ff3b6b) border-box;animation:spinb 5s linear infinite}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}@keyframes spinb{to{--a:360deg}}
+.mid h2{margin:0;font-size:clamp(11px,3.2vw,20px)}
+.mid small{font-size:clamp(9px,2.4vw,13px);color:var(--mut)}
+.scene{--s:clamp(38px,10vw,58px);width:var(--s);height:var(--s);margin:8px 0;perspective:400px;cursor:pointer}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d}
+.fc{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12%;background:linear-gradient(145deg,#fff,#cdc4ff);border-radius:14%;box-shadow:inset 0 0 10px #7a3cff99;border:1px solid #fff}
+.fc i{border-radius:50%;background:#1a0b3d;box-shadow:inset 0 -2px 3px #0008;margin:10%}.fc i.o{visibility:hidden}.fa1 i{background:#ff3b6b}
+.fa1{transform:translateZ(calc(var(--s)/2))}.fa6{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}.fa2{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.fa5{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}.fa3{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.fa4{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.f1{transform:rotateX(-20deg) rotateY(-25deg)}.f2{transform:rotateX(-20deg) rotateY(-25deg) rotateY(-90deg)}.f3{transform:rotateX(-20deg) rotateY(-25deg) rotateX(-90deg)}.f4{transform:rotateX(-20deg) rotateY(-25deg) rotateX(90deg)}.f5{transform:rotateX(-20deg) rotateY(-25deg) rotateY(90deg)}.f6{transform:rotateX(-20deg) rotateY(-25deg) rotateY(180deg)}
+.roll{animation:hop .5s ease-in-out infinite}.roll .cube{animation:tumble .6s linear infinite}
+@keyframes tumble{to{transform:rotateX(360deg) rotateY(720deg) rotateZ(360deg)}}@keyframes hop{50%{transform:translateY(-14px)}}
+.log{font-size:clamp(9px,2.4vw,13px);min-height:2.6em;color:var(--gold)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.sc{border-radius:12px;padding:8px 10px;background:var(--pan);border:2px solid transparent;font-size:14px}
+.sc.act{border-color:var(--gold);box-shadow:0 0 14px var(--gold)}
+.sc b{display:block}.debt{color:var(--red);font-weight:800}.cash{color:var(--grn);font-weight:800}
+.bar{height:6px;border-radius:4px;background:#fff3;margin-top:4px;overflow:hidden}.bar div{height:100%;background:linear-gradient(90deg,var(--grn),var(--gold),var(--red));transition:width .6s}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:9;padding:20px}
+.modal.hide{display:none}
+.card{width:min(340px,100%);border-radius:22px;padding:22px;text-align:center;color:#fff;animation:flip .5s;box-shadow:0 0 40px currentColor}
+@keyframes flip{from{transform:rotateY(90deg) scale(.6)}}
+.card.r{background:linear-gradient(145deg,#ff3b6b,#a1123a);color:#ff3b6b}.card.b{background:linear-gradient(145deg,#31a8ff,#0f4fb0);color:#31a8ff}.card.g{background:linear-gradient(145deg,#2ee59d,#0a8a5a);color:#2ee59d}.card.s{background:linear-gradient(145deg,#ffd23f,#e0701a);color:#ffd23f}
+.card *{color:#fff}.card .big{font-size:52px}.card h3{margin:6px 0;font-size:24px}.card p{margin:6px 0 14px;font-size:16px}
+.card.g *,.card.s *{text-shadow:0 1px 3px #0007}
+.hide{display:none}
+.fx{position:fixed;top:-30px;font-size:26px;animation:fall 3s linear forwards;z-index:20;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.rules{font-size:13px;color:var(--mut);line-height:1.5}
+.coin{position:fixed;bottom:-50px;opacity:.35;animation:rise linear infinite;pointer-events:none;z-index:0}@keyframes rise{to{transform:translateY(-115vh) rotate(360deg)}}
+.wrap{position:relative;z-index:1}
+.dice-ov{position:fixed;inset:0;background:radial-gradient(circle,#2a1468ee,#000d);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:15}
+.dice-ov .scene{--s:140px;perspective:800px;margin:0 0 40px}.dice-ov h2{color:#ffd23f;margin:0;font-family:Impact,sans-serif;letter-spacing:2px}
+.dice-ov .roll{animation:hop2 .7s ease-in-out infinite}.dice-ov .roll .cube{animation:tumble .7s linear infinite}
+@keyframes hop2{50%{transform:translateY(-70px)}}.land{animation:pop .45s}@keyframes pop{50%{transform:scale(1.35)}}
+.dice-ov .roll{animation:toss .95s ease-in-out 2}.dice-ov .roll .cube{animation:none}.dice-ov .land{filter:drop-shadow(0 0 25px #ffd23f)}
+@keyframes toss{0%{transform:translateY(0)}45%{transform:translateY(-120px) scale(1.25)}100%{transform:translateY(0) scale(1)}}
+.card button{color:#1a0b3d;text-shadow:none!important;cursor:pointer;position:relative;z-index:2}.card .ghost{color:#fff;background:#0007;border:1px solid #fffa}
+
+.sheet{position:fixed;inset:0;background:#000c;z-index:12;display:flex;align-items:center;justify-content:center;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px))}
+.sheet.hide{display:none}
+.sbox{width:min(760px,100%);max-height:100%;display:flex;flex-direction:column;background:linear-gradient(#1c0f45,#12093a);border:1px solid #fff4;border-radius:18px;padding:12px;box-shadow:0 0 40px #7a3cff88}
+.shead{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.tabs{display:flex;gap:6px;flex:1}.tabs button{flex:1;padding:8px 6px;font-size:14px}.tabs .on{background:linear-gradient(135deg,var(--gold),#ff9f1c);color:#1a0b3d;box-shadow:0 3px 0 #b36b00;border:0}
+.sbody{overflow:auto;flex:1;font-size:14px;line-height:1.5;-webkit-overflow-scrolling:touch}
+.sbody h4{margin:0 0 6px;color:var(--gold)}.sbody p{margin:6px 0}.sbody ul,.sbody ol{margin:6px 0;padding-left:20px}
+details{background:var(--pan);border:1px solid #fff2;border-radius:12px;padding:8px 12px;margin:6px 0}
+summary{cursor:pointer;font-weight:800;color:var(--gold)}
+.note{background:#31a8ff22;border:1px solid var(--blue);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:13px}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.ptabs button{padding:6px 10px;font-size:13px}.ptabs .on{outline:3px solid #fff}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;margin-bottom:8px}
+.sum div{background:var(--pan);border-radius:10px;padding:6px 8px;font-size:12px;color:var(--mut)}.sum b{display:block;font-size:16px;color:#fff}
+.tw{overflow-x:auto;border-radius:10px;border:1px solid #fff2}
+table{border-collapse:collapse;width:100%;font-size:12px;min-width:480px}
+th,td{padding:6px 7px;text-align:right;border-bottom:1px solid #fff1;white-space:nowrap}
+th{background:#0006;color:var(--gold);position:sticky;top:0}
+td:nth-child(2),th:nth-child(2){text-align:left;white-space:normal;min-width:150px}
+td:first-child,th:first-child{text-align:center}
+.up{color:var(--grn)}.dn{color:var(--red)}
+.c.l{background:linear-gradient(145deg,#c9a8ff,#5a1fd0);box-shadow:inset 0 -3px 0 #0004,0 0 8px #9b6bff99}
+.c.k{background:linear-gradient(145deg,#ff9be8,#b0129a);box-shadow:inset 0 -3px 0 #0004,0 0 14px #ff4fd8}
+.c.j{background:linear-gradient(145deg,#c3cad6,#475166);box-shadow:inset 0 -3px 0 #0004,0 0 8px #aab4c799}
+.c.f{background:repeating-linear-gradient(135deg,#2b1200 0 7px,#ff8a00 7px 14px);box-shadow:inset 0 -3px 0 #0004,0 0 8px #ff8a0099}
+.c.x{background:linear-gradient(145deg,#8ff6ff,#0a8fa8);color:#043;box-shadow:inset 0 -3px 0 #0004,0 0 8px #38d6ea99}
+.c.sp{outline:2px dashed #fffa;outline-offset:-4px}
+.c.sp em{left:0;right:0;bottom:2px;text-align:center;line-height:1.05}
+.c.f em{background:#000b;color:var(--gold)}
+.card.l{background:linear-gradient(145deg,#a678ff,#4b16b8);color:#a678ff}.card.k{background:linear-gradient(145deg,#ff6fe0,#9a0f85);color:#ff6fe0}.card.j{background:linear-gradient(145deg,#7b869c,#2c3446);color:#9aa6bb}.card.f{background:linear-gradient(145deg,#ff8a00,#8a2a00);color:#ff8a00}.card.x{background:linear-gradient(145deg,#38d6ea,#07687e);color:#38d6ea}
+.card.l *,.card.k *,.card.j *,.card.f *,.card.x *{text-shadow:0 1px 3px #0007}
+.cdeck{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.cc{position:relative;perspective:600px;aspect-ratio:3/4;padding:0;border-radius:14px;background:none;box-shadow:none;color:#fff}
+.cc:active{transform:none;box-shadow:none}.cc:disabled{opacity:1}
+.cc .in{position:absolute;inset:0;transition:transform .7s;transform-style:preserve-3d}.cc.up .in{transform:rotateY(180deg)}
+.cc .bk,.cc .fr{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;gap:2px}
+.cc .bk{background:repeating-linear-gradient(45deg,#2a1468 0 8px,#3b1d8f 8px 16px);border:2px solid var(--gold);font-size:clamp(26px,9vw,44px);box-shadow:0 0 12px #ffd23f66}
+.cc .fr{transform:rotateY(180deg);background:linear-gradient(145deg,#fff6c9,#ffd23f);color:#432;border:2px solid #fff}
+.cc .fr .em{font-size:clamp(26px,9vw,42px)}.cc .fr b{font-size:clamp(11px,3.3vw,15px);line-height:1.1}.cc .fr .inc{font-size:clamp(11px,3.2vw,14px);font-weight:800;color:#a1123a}
+.cc .own{position:absolute;top:-8px;right:-6px;font-size:22px;z-index:2}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>DEBT TRAP</h1>
+<p class="sub">Escape Your Debt · Earn Wisely, Spend Carefully, Repay Responsibly</p>
+
+<div id="setup" class="panel">
+  <b>How many players?</b>
+  <div class="row pcount" id="pc"></div>
+  <div id="names"></div>
+  <b>How many rounds?</b> <small class="rules">(1 round = 1 full lap)</small>
+  <div class="row pcount" id="rc"></div>
+  <p class="rules">Everyone starts with RM1,000 debt and randomly draws a Career Card for their job and income. A round is one full lap of the board (one month). Choose 1, 2 or 3 rounds. You are paid and pay RM800 living costs at the start and each time you finish a lap. Lowest debt wins; ties go to more cash. All amounts are simulated.</p>
+  <button id="go" style="width:100%;font-size:20px">🎲 START GAME</button>
+  <div class="row"><button class="ghost" id="howto" style="flex:1">📖 How to Play</button></div>
+  <div class="row"><button class="ghost" id="mus">🎵 Music: off</button><button class="ghost" id="snd">🔊 Sound: on</button></div>
+</div>
+
+<div id="career" class="panel hide"><b id="cmsg" style="font-size:18px"></b><div class="cdeck" id="cdeck"></div><div class="log" id="cinfo"></div><button id="cnext" class="hide" style="width:100%;font-size:18px;margin-top:8px"></button></div>
+
+<div id="game" class="hide">
+  <div class="row" style="justify-content:space-between"><b id="rd"></b><span><button class="ghost" id="ins2">📖</button> <button class="ghost" id="rec2">📒 Records</button> <button class="ghost" id="mus2">🎵</button> <button class="ghost" id="snd2">🔊</button></span></div>
+  <div class="board" id="board"></div>
+  <div class="score" id="score"></div>
+</div>
+</div>
+
+<div class="sheet hide" id="sheet"><div class="sbox"><div class="shead"><div class="tabs"><button class="ghost" id="t1">📖 Instructions</button><button class="ghost" id="t2">📒 Financial Record</button></div><button class="ghost" id="sx">✕</button></div><div class="sbody" id="sbody"></div></div></div>
+<div class="modal hide" id="modal"><div class="card" id="card"></div></div>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+// ---------- sound ----------
+var AC=null,sndOn=true,musOn=false,mt=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tone(f,d,t,v,w){var a=ac();if(!a||!sndOn)return;var o=a.createOscillator(),g=a.createGain(),s=a.currentTime+(w||0);o.type=t||"square";o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(v||.08,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d)}
+var S={
+ roll:function(){for(var i=0;i<8;i++)tone(200+Math.random()*300,.06,"square",.05,i*.07)},
+ step:function(){tone(520,.07,"triangle",.09)},
+ debt:function(){tone(300,.15,"sawtooth",.08);tone(220,.15,"sawtooth",.08,.15);tone(150,.3,"sawtooth",.08,.3)},
+ good:function(){[523,659,784,1047].forEach(function(f,i){tone(f,.14,"triangle",.1,i*.09)})},
+ chal:function(){tone(440,.1,"square",.07);tone(554,.1,"square",.07,.1);tone(440,.1,"square",.07,.2)},
+ win:function(){[523,659,784,1047,784,1047,1319].forEach(function(f,i){tone(f,.2,"triangle",.12,i*.13)})}
+};
+var mel=[262,330,392,523,392,330,294,349,440,587,440,349];var mi=0;
+function music(on){musOn=on;clearInterval(mt);if(on){ac();mt=setInterval(function(){tone(mel[mi%mel.length],.18,"triangle",.035);if(mi%4==0)tone(mel[mi%mel.length]/2,.3,"sine",.05);mi++},230)}
+ ["#mus","#mus2"].forEach(function(s,i){$(s).textContent=i?"🎵":"🎵 Music: "+(on?"on":"off")})}
+function sound(on){sndOn=on;$("#snd").textContent="🔊 Sound: "+(on?"on":"off");$("#snd2").textContent=on?"🔊":"🔇"}
+["#mus","#mus2"].forEach(function(s){$(s).onclick=function(){music(!musOn)}});
+["#snd","#snd2"].forEach(function(s){$(s).onclick=function(){sound(!sndOn)}});
+
+// ---------- data ----------
+var JOBS=[["Part-time Worker","🧑‍🍳",900],["Cashier","🛒",1100],["Administrative Assistant","🗂️",1300],["Teacher","📚",1800],["Nurse","🩺",2000],["Engineer","🛠️",2500]];
+function P(s){return s.split(";").map(function(x){var a=x.split("|");return{t:a[0],a:+a[1],k:a[2]}})}
+var DEBT=P("Emergency Loan|100|1;Credit Card Purchase|150|0;Personal Loan|200|1;Buy Now, Pay Later|100|0;Medical Borrowing|250|1;New Gadget|200|1;Cash Advance|150|1;Unexpected Repair Loan|300|1;Shopping on Credit|100|0;Education Loan|250|1;Travel on Credit|200|1;Household Purchase|150|0;Additional Personal Loan|300|1;Urgent Cash Borrowing|100|1;Credit Card Spending|250|0;Laptop Financing|300|1;Family Emergency Loan|200|1;Furniture on Credit|250|0;Overdue Bill Borrowing|150|1;Short-Term Loan|100|1;New Phone Purchase|300|0;Extra Credit Usage|200|0;Emergency Travel Loan|150|1;Repair Equipment|250|1;Unexpected School Fees|100|1;Online Shopping|150|0;Extra Medical Expenses|300|1;Cash Flow Shortage|200|1;Appliance Financing|250|0;Last-Minute Borrowing|150|1");
+var REPAY=P("Smart Budgeting|100;Extra Income|150;Freelance Opportunity|200;Reduced Spending|100;Bonus Payment|250;Selling Unused Items|150;Financial Discipline|100;Part-Time Earnings|200;Lower Expenses|150;Cashback Reward|100;Extra Shift|200;Savings Success|250;Freelance Payment|150;Spending Cut|100;Performance Bonus|300;Side Business|200;Financial Planning|150;Extra Commission|250;Refund Received|100;Temporary Work|200;Reward Points|100;Successful Saving|150;Weekend Job|200;Reduced Transport Costs|100;Unexpected Bonus|250;Extra Tutoring|150;Smart Shopping|100;Commission Earnings|200;Debt Repayment Milestone|300;Financial Achievement|250");
+var CHAL=P("Medical Emergency|200|e;Car Breakdown|150|e;Salary Bonus|200|r;Lost Wallet|100|l;Family Emergency|250|e;Utility Bill Increase|100|e;Lucky Reward|150|r;Damaged Phone|200|e;Unexpected Fine|100|e;Gift Money|200|r;Emergency Dental Care|150|e;Home Repair|250|e;Cash Prize|100|r;Work Equipment|150|e;Travel Emergency|200|e;Insurance Refund|150|r;Laptop Repair|250|e;Unexpected Subscription|100|e;Reward for Saving|200|r;Emergency Medication|100|e;Damaged Furniture|150|e;Unexpected Reimbursement|250|r;Pet Emergency|200|e;Broken Appliance|100|e;Community Reward|150|r;Emergency Transport|100|e;Damaged Work Clothes|150|e;Unexpected Refund|200|r;Urgent Household Expense|300|e;Financial Opportunity|250|r");
+
+// ---------- records & instructions ----------
+var INS=`
+<details open><summary>1. Introduction</summary><p>DEBT TRAP: Escape Your Debt is an educational board game about debt management, financial planning and responsible borrowing. You face monthly income, living expenses, borrowing, repayments and unexpected challenges, and learn how to cut your debt and avoid unnecessary financial commitments.</p></details>
+<details><summary>2. Game Objectives</summary><ol><li>Increase awareness of responsible borrowing and debt management.</li><li>Understand the relationship between income, expenses and debt.</li><li>Encourage financial planning and repayment strategies.</li><li>Develop financial decision-making and problem-solving skills.</li><li>Learn the importance of reducing outstanding debt.</li></ol></details>
+<details><summary>3. Game Information</summary><ul><li><b>Players:</b> 2–4</li><li><b>Financial Recorder:</b> 1 designated person (automatic in this digital version)</li><li><b>Starting debt:</b> RM1,000 per player</li><li><b>Duration:</b> you choose 1, 2 or 3 rounds. A round is one full lap of the board (one month).</li><li><b>Board:</b> 30 spaces</li><li><b>Physical materials:</b> board, dice, tokens, Job, Debt, Repayment and Challenge Cards, play money (RM10, RM20, RM100, RM500) and Financial Record Sheets</li></ul></details>
+<details><summary>4. Game Components</summary><ul><li><b>Board:</b> 30 spaces including Debt, Repayment and Challenge spaces, plus 5 special spaces (see ⭐ Special Spaces).</li><li><b>Career Cards:</b> one per player, drawn at random face-down before the game; sets occupation and monthly income (Part-time Worker, Cashier, Administrative Assistant, Teacher, Nurse, Engineer).</li><li><b>🔴 Debt Cards:</b> extra borrowing or credit use that raises your debt.</li><li><b>🔵 Repayment Cards:</b> chances to repay your debt.</li><li><b>🟢 Challenge Cards:</b> emergency expenses, rewards or extra charges.</li><li><b>Play money:</b> simulated cash.</li><li><b>Financial Record Sheet:</b> tracks every player’s cash and debt (see the 📒 Financial Record tab).</li></ul></details>
+<details><summary>5. Game Preparation</summary><ol><li>Place the board on a flat surface.</li><li>Shuffle the Debt, Repayment and Challenge decks separately.</li><li>Each player picks a token and starts on START.</li><li>Each player begins with RM1,000 outstanding debt.</li><li>Shuffle the Career Cards face-down. Each player draws one at random to get their occupation and monthly income.</li><li>Each player gets simulated cash according to monthly income.</li><li>Assign one Financial Recorder.</li><li>The Recorder writes down each player’s starting debt, occupation and income.</li></ol><p>Players do <b>not</b> get an extra RM1,000 cash. The RM1,000 is the debt they owe.</p></details>
+<details><summary>6. Monthly Financial System</summary><p>A round is counted only when your token completes one full lap of the board and passes START (maximum 3 rounds, chosen before the game). Each lap is one month. At the start of each round:</p><ol><li>Everyone receives monthly income from their Job Card.</li><li>Everyone pays a fixed RM800 living expense.</li><li>What is left can go to debt repayment, savings or surprises.</li><li>Players take turns rolling the dice and moving.</li><li>Landing on a card space means drawing a card.</li><li>Every transaction is recorded.</li></ol></details>
+<details><summary>7. How to Play</summary><ol><li><b>Roll the dice</b> and move your token that many spaces.</li><li><b>Draw a card:</b> 🔴 red space = Debt Card, 🔵 blue = Repayment Card, 🟢 green = Challenge Card.</li><li><b>Follow the card.</b> Debt increases, repayments, expenses and rewards must all be applied.</li><li><b>Manage your cash.</b> You can’t spend money you don’t have unless a card allows borrowing.</li><li><b>Update the records</b> after every transaction.</li><li><b>Keep playing</b> until all four rounds are done.</li></ol></details>
+<details><summary>8. Financial Recorder</summary><p>One person records for everyone and does not compete. They: record starting debt and income; record living expenses; track all cash in and out; record borrowing and repayments; update each player’s debt; check the maths; and work out final debt at the end. Players report every transaction right after finishing a card or payment.</p><div class="note">📒 In this digital game the Financial Recorder is automatic. Open the <b>Financial Record</b> tab any time to see every player’s ledger.</div></details>
+<details><summary>9. Rules and Regulations</summary><ol><li>Every player starts with RM1,000 debt.</li><li>Each player gets one Job Card at the start.</li><li>Monthly income comes from the Job Card.</li><li>Pay RM800 living expenses every round.</li><li>Follow all card instructions.</li><li>Report all transactions to the Recorder.</li><li>You can’t ignore obligations on cards.</li><li>Repayments can’t exceed your outstanding debt.</li><li>Debt can’t go negative.</li><li>You can’t spend more cash than you have unless borrowing is permitted.</li><li>Everyone must complete the number of rounds chosen before the game.</li><li>The Recorder’s records decide the final result.</li></ol></details>
+<details><summary>10. Winning</summary><p>The winner has the <b>lowest outstanding debt</b> once every player has finished their final lap. If debt is tied, the player with <b>more cash</b> wins. If both are tied, the players share the win.</p></details>
+<details><summary>11. Worked Example</summary><p>Start: RM1,000 debt. In one round: income RM1,500, living RM800, repayment RM200, extra borrowing RM100.</p><p>Cash: RM1,500 − RM800 − RM200 = <b>RM500</b><br>Debt: RM1,000 − RM200 + RM100 = <b>RM900</b></p></details>
+<details><summary>⭐ Special Spaces</summary><ul><li><b>🍀 Lucky Draw:</b> a random prize: cash, a debt cut, or nothing.</li><li><b>🎰 Jackpot:</b> win RM500. Use it to pay down debt or keep the cash.</li><li><b>🚔 Jail Time:</b> pay RM100 bail, or serve time and miss your next turn.</li><li><b>🚨 Financial Emergency:</b> a big RM300–450 expense. Pay with cash or add it to debt.</li><li><b>🔄 Second Chance:</b> roll again straight away.</li></ul></details>
+<details><summary>🎮 This digital version</summary><ul><li>Everyone is paid and pays RM800 at the start, then again each time they finish a lap (except the last). Players who finish their final lap wait while the others play on.</li><li>Debt cards with a loan give you the cash <i>and</i> raise your debt; credit purchases only raise debt.</li><li>On Repayment cards you choose to pay debt from cash or keep the cash.</li><li>On expense Challenge cards you choose to pay cash or add it to your debt.</li><li>If income minus living costs is negative and you have no cash, the shortfall is added to your debt.</li></ul></details>
+<details><summary>12–13. Reminder and Conclusion</summary><p>All amounts are simulated for education. They don’t represent real loan terms, interest rates, salaries or bank charges.</p><p><b>Earn Wisely, Spend Carefully, Repay Responsibly and Escape the Debt Trap!</b></p></details>
+`;
+var led=[],over=false,tab="ins",selp=0;
+function snap(p){return [p.cash,p.debt]}
+function rec(p,l,s0,t){led.push({r:Math.min(p.lap+1,rounds),i:pl.indexOf(p),l:l,t:t||"",dc:p.cash-s0[0],dd:p.debt-s0[1],c:p.cash,d:p.debt})}
+function sg(n){return n>0?"+"+n:n<0?"−"+Math.abs(n):"0"}
+function cls(n,goodUp){return n==0?"":((n>0)==goodUp?"up":"dn")}
+function drawSheet(){
+ $("#t1").className="ghost"+(tab=="ins"?" on":"");$("#t2").className="ghost"+(tab=="rec"?" on":"");
+ var b=$("#sbody");
+ if(tab=="ins"){b.innerHTML=INS;return}
+ if(!pl.length){b.innerHTML='<p>Start a game to see the Financial Record Sheet. Every income, expense, loan and repayment will be logged here automatically.</p>';return}
+ if(selp>=pl.length)selp=0;var x=pl[selp];
+ var rows=led.filter(function(e){return e.i==selp});
+ var inc=rows.filter(function(e){return e.t=="inc"}).length;
+ var h='<div class="ptabs">'+pl.map(function(q,i){return '<button class="ghost'+(i==selp?" on":"")+'" data-i="'+i+'">'+q.e+' '+q.n+'</button>'}).join("")+'</div>';
+ h+='<div class="sum"><div>Occupation<b>'+x.job[1]+' '+x.job[0]+'</b></div><div>Monthly income<b>RM'+x.job[2]+'</b></div><div>Starting debt<b>RM1000</b></div><div>Income received<b class="up">RM'+inc*x.job[2]+'</b></div><div>Living expenses paid<b class="dn">RM'+inc*800+'</b></div><div>Cash now<b class="up">RM'+x.cash+'</b></div><div>Debt now<b class="dn">RM'+x.debt+'</b></div></div>';
+ h+='<div class="tw"><table><thead><tr><th>Rd.</th><th>Transaction</th><th>Cash ±</th><th>Debt ±</th><th>Cash</th><th>Debt</th></tr></thead><tbody>';
+ rows.forEach(function(e){h+='<tr><td>'+(e.r?e.r:"–")+'</td><td>'+e.l+'</td><td class="'+cls(e.dc,true)+'">'+sg(e.dc)+'</td><td class="'+cls(e.dd,false)+'">'+sg(e.dd)+'</td><td>RM'+e.c+'</td><td>RM'+e.d+'</td></tr>'});
+ h+='</tbody></table></div>';
+ if(over)h+='<button style="width:100%;margin-top:10px;font-size:18px" id="again">🔁 Play again</button>';
+ b.innerHTML=h;
+ b.querySelectorAll(".ptabs button").forEach(function(q){q.onclick=function(){selp=+q.dataset.i;drawSheet()}});
+ if(over)$("#again").onclick=function(){location.reload()};
+}
+function openSheet(t){tab=t;if(t=="rec"&&pl.length)selp=Math.min(cur,pl.length-1);drawSheet();$("#sheet").classList.remove("hide");$("#sbody").scrollTop=0}
+$("#t1").onclick=function(){tab="ins";drawSheet()};$("#t2").onclick=function(){tab="rec";drawSheet()};
+$("#sx").onclick=function(){$("#sheet").classList.add("hide")};
+$("#howto").onclick=function(){openSheet("ins")};$("#ins2").onclick=function(){openSheet("ins")};$("#rec2").onclick=function(){openSheet("rec")};
+var decks={};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function draw(n,src){if(!decks[n]||!decks[n].length)decks[n]=shuf(src);return decks[n].pop()}
+
+// ---------- board ----------
+var pos=[];var i;
+for(i=0;i<10;i++)pos.push([1,i+1]);
+for(i=0;i<6;i++)pos.push([i+2,10]);
+for(i=0;i<9;i++)pos.push([7,9-i]);
+for(i=0;i<5;i++)pos.push([6-i,1]);
+var SPK={4:"l",9:"k",15:"j",20:"f",25:"x"};
+function kind(n){return n==0?"s":SPK[n]||["r","b","g"][(n-1)%3]}
+var ICON={s:"🏁",r:"💳",b:"💰",g:"⚡",l:"🍀",k:"🎰",j:"🚔",f:"🚨",x:"🔄"};var LAB={s:"START",r:"DEBT",b:"REPAY",g:"CHALLENGE",l:"LUCKY DRAW",k:"JACKPOT",j:"JAIL TIME",f:"FINANCIAL EMERGENCY",x:"SECOND CHANCE"};
+var COLORS=["🐶","🐱","🦊","🐼"];
+var PC=["#ffd23f","#31a8ff","#ff3b6b","#2ee59d"];
+var again=false,pend=false,rounds=3,np=2,pl=[],cur=0,rnd=1,tn=0,busy=false,TPR=3;
+for(var ci=0;ci<14;ci++){var cn=document.createElement("div");cn.className="coin";cn.textContent=["🪙","💰","💸","💳"][ci%4];cn.style.left=(ci*7.5)+"vw";cn.style.fontSize=(18+ci%4*8)+"px";cn.style.animationDuration=(9+ci%5*3)+"s";cn.style.animationDelay=(-ci*1.7)+"s";document.body.appendChild(cn)}
+
+// ---------- setup ----------
+function drawSetup(){
+ $("#pc").innerHTML=[2,3,4].map(function(n){return '<button class="'+(n==np?"on":"")+'" data-n="'+n+'">'+n+' players</button>'}).join("");
+ $("#pc").querySelectorAll("button").forEach(function(b){b.onclick=function(){np=+b.dataset.n;S.step();drawSetup()}});
+ var h="";for(var k=0;k<np;k++)h+='<div class="row"><span style="font-size:28px">'+COLORS[k]+'</span><input id="n'+k+'" maxlength="12" value="Player '+(k+1)+'"></div>';
+ var old=[];for(k=0;k<4;k++){var e=$("#n"+k);old.push(e?e.value:null)}
+ $("#names").innerHTML=h;for(k=0;k<np;k++)if(old[k])$("#n"+k).value=old[k];
+ $("#rc").innerHTML=[1,2,3].map(function(n){return '<button class="'+(n==rounds?"on":"")+'" data-n="'+n+'">'+n+' round'+(n>1?"s":"")+'</button>'}).join("");$("#rc").querySelectorAll("button").forEach(function(b){b.onclick=function(){rounds=+b.dataset.n;S.step();drawSetup()}});
+}
+drawSetup();
+var pnames=[],drawn=[],dk=[];
+$("#go").onclick=function(){ac();pnames=[];for(var k=0;k<np;k++)pnames.push($("#n"+k).value||"Player "+(k+1));drawn=[];pend=false;dk=shuf(JOBS);$("#setup").classList.add("hide");$("#career").classList.remove("hide");S.good();drawCareer()};
+function drawCareer(fi){
+ var h="";
+ dk.forEach(function(j,i){var t=drawn.indexOf(j),o=t>=0;
+  h+='<button class="cc'+(o&&i!=fi?" up":"")+'" data-i="'+i+'"'+(o||pend?" disabled":"")+'><span class="in"><span class="bk">🃏</span><span class="fr"><span class="em">'+j[1]+'</span><b>'+j[0]+'</b><span class="inc">RM'+j[2]+'/month</span></span></span>'+(o?'<span class="own">'+COLORS[t]+'</span>':"")+'</button>'});
+ var dd=$("#cdeck");dd.innerHTML=h;
+ dd.querySelectorAll(".cc").forEach(function(b){b.onclick=function(){drawn.push(dk[+b.dataset.i]);pend=true;S.good();drawCareer(+b.dataset.i)}});
+ if(fi!==undefined)setTimeout(function(){var b=dd.children[fi];if(b){void b.offsetWidth;b.classList.add("up")}},40);
+ var n=drawn.length,m=$("#cmsg"),x=$("#cnext");
+ if(pend){var j=drawn[n-1];m.textContent=COLORS[n-1]+" "+pnames[n-1]+" drew "+j[1]+" "+j[0]+"!";$("#cinfo").textContent="Monthly income RM"+j[2]+". After RM800 living costs, RM"+(j[2]-800)+" is left each month.";x.textContent=n<np?"Next player ▶":"🎲 Start game";x.classList.remove("hide")}
+ else{m.textContent=COLORS[n]+" "+pnames[n]+", draw your Career Card";$("#cinfo").textContent="The cards are shuffled face-down. Tap one to draw.";x.classList.add("hide")}
+}
+$("#cnext").onclick=function(){pend=false;if(drawn.length>=np)beginGame();else drawCareer()};
+function beginGame(){
+ ac();decks={};
+ pl=[];for(var k=0;k<np;k++)pl.push({n:pnames[k],e:COLORS[k],c:PC[k],job:drawn[k],cash:0,debt:1000,p:0,jail:0,lap:0,done:false});
+ led=[];over=false;pl.forEach(function(x,i){led.push({r:0,i:i,l:"🏁 Start: "+x.job[0]+" (RM"+x.job[2]+"/month)",t:"",dc:0,dd:0,c:0,d:1000})});cur=0;rnd=1;tn=0;$("#career").classList.add("hide");$("#game").classList.remove("hide");S.good();
+ startRound();
+};
+
+var PIPS=[[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
+function dieHTML(f,id){var h='<div class="scene" id="'+(id||"die")+'"><div class="cube f'+f+'">';for(var i=0;i<6;i++){h+='<b class="fc fa'+(i+1)+'">';for(var j=0;j<9;j++)h+='<i'+(PIPS[i].indexOf(j)<0?' class="o"':'')+'></i>';h+='</b>'}return h+'</div></div>'}
+function render(msg,dieFace){
+ var b=$("#board"),h="",k;
+ for(k=0;k<30;k++){var q=kind(k),here=pl.filter(function(x){return x.p==k}).map(function(x){return '<span class="tok">'+x.e+'</span>'}).join("");
+  h+='<div class="c '+q+("lkjfx".indexOf(q)>=0?" sp":"")+(here?" on":"")+'" style="grid-area:'+pos[k][0]+'/'+pos[k][1]+'"><i>'+k+'</i>'+(here||'<span class="ic">'+ICON[q]+'</span>')+'<em>'+LAB[q]+'</em></div>'}
+ var p=pl[cur];
+ h+='<div class="mid"><h2>'+p.e+' '+p.n+'</h2><small>'+p.job[1]+' '+p.job[0]+'</small>'+dieHTML(dieFace||1)+'<button id="rollb" '+(busy?"disabled":"")+'>ROLL!</button><div class="log" id="log">'+(msg||"")+'</div></div>';
+ b.innerHTML=h;$("#rollb").onclick=roll;$("#die").onclick=roll;
+ $("#rd").textContent="🏁 "+p.n+": Round "+Math.min(p.lap+1,rounds)+" of "+rounds+" · space "+p.p+"/30";
+ $("#score").innerHTML=pl.map(function(x,i){return '<div class="sc '+(i==cur?"act":"")+'"><b>'+x.e+' '+x.n+'</b><small>'+(x.done?"🏁 Finished":"Round "+(x.lap+1)+" of "+rounds)+'</small><br><span class="debt">Debt RM'+x.debt+'</span> · <span class="cash">Cash RM'+x.cash+'</span><div class="bar"><div style="width:'+Math.min(100,x.debt/20)+'%"></div></div></div>'}).join("");
+}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function show(cls,icon,title,text,btn){
+ return new Promise(function(res){$("#card").className="card "+cls;$("#card").innerHTML='<div class="big">'+icon+'</div><h3>'+title+'</h3><p>'+text+'</p><button id="ok">'+(btn||"OK")+'</button>';
+  $("#modal").classList.remove("hide");$("#ok").onclick=function(){$("#modal").classList.add("hide");res()}})
+}
+function ask(cls,icon,title,text,a,b){return new Promise(function(res){$("#card").className="card "+cls;$("#card").innerHTML='<div class="big">'+icon+'</div><h3>'+title+'</h3><p>'+text+'</p><div class="row"><button id="y" style="flex:1">'+a+'</button><button id="n2" class="ghost" style="flex:1">'+b+'</button></div>';$("#modal").classList.remove("hide");function f(v){$("#modal").classList.add("hide");res(v)}$("#y").onclick=function(){f(true)};$("#n2").onclick=function(){f(false)}})}
+async function startRound(){
+ var lines=[];
+ pl.forEach(function(x){var s0=snap(x),net=x.job[2]-800;x.cash+=net;if(x.cash<0){x.debt-=x.cash;x.cash=0}rec(x,"📅 Salary +RM"+x.job[2]+", living −RM800",s0,"inc");lines.push(x.e+" "+x.n+": +RM"+x.job[2]+" income, −RM800 living")});
+ busy=true;render("");
+ S.good();await show("s","📅","Round 1 begins!",lines.join("<br>"),"Let’s go!");
+ busy=false;render("Roll the dice, "+pl[cur].n+"!");
+}
+async function roll(){
+ if(busy)return;busy=true;ac();var p=pl[cur];render("Rolling…");var v=1+Math.floor(Math.random()*6);var ov=document.createElement("div");ov.className="dice-ov";ov.innerHTML=dieHTML(1,"bd")+'<h2>'+p.e+' '+p.n+'</h2>';document.body.appendChild(ov);var d=$("#bd");d.classList.add("roll");S.roll();for(var q2=0;q2<14;q2++)tone(180+Math.random()*400,.05,"square",.04,q2*.12);var cb=d.firstChild,TB="rotateX(-20deg) rotateY(-25deg) ";cb.style.transition="none";cb.style.transform=TB+"rotateX(0deg) rotateY(0deg) rotateZ(0deg)";void cb.offsetWidth;var fa={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]}[v];cb.style.transition="transform 1.8s cubic-bezier(.12,.8,.2,1)";cb.style.transform=TB+"rotateX("+(1080+fa[0])+"deg) rotateY("+(1440+fa[1])+"deg) rotateZ(720deg)";
+ await sleep(1950);d.classList.remove("roll");d.firstChild.style.cssText="";d.firstChild.className="cube f"+v;d.classList.add("land");ov.querySelector("h2").textContent="You rolled "+v+"!";tone(110,.25,"sine",.25);S.good();await sleep(1000);ov.remove();
+ render("Rolled a "+v+"!",v);
+ for(var s=0;s<v;s++){await sleep(260);p.p=(p.p+1)%30;S.step();render("Rolled a "+v+"!",v);
+  if(p.p==0){p.lap++;if(p.lap>=rounds){p.done=true;break}
+   var m0=snap(p);p.cash+=p.job[2]-800;if(p.cash<0){p.debt-=p.cash;p.cash=0}rec(p,"📅 Lap "+p.lap+" done: salary +RM"+p.job[2]+", living −RM800",m0,"inc");S.good();render("Lap complete!",v);
+   await show("s","📅","Round "+p.lap+" complete!",p.e+" "+p.n+" is paid RM"+p.job[2]+" and pays RM800 living costs. Round "+(p.lap+1)+" begins.","Keep going!")}}
+ await sleep(300);var q=kind(p.p),s0=snap(p);
+ if(p.done){rec(p,"🏁 Finished all "+rounds+" round"+(rounds>1?"s":""),s0);S.win();await show("s","🏆","Final lap complete!",p.e+" "+p.n+" finished "+rounds+" round"+(rounds>1?"s":"")+" with debt RM"+p.debt+".","🏁 Finish")}
+ else if(q=="r"){var c=draw("r",DEBT);S.debt();
+  p.debt+=c.a;if(c.k=="1")p.cash+=c.a;rec(p,"💳 "+c.t,s0);
+  await show("r","💳",c.t,c.k=="1"?"Receive <b>RM"+c.a+"</b> cash and your debt rises by RM"+c.a+".":"Bought on credit: your debt rises by <b>RM"+c.a+"</b>.","Ouch")}
+ else if(q=="b"){var c=draw("b",REPAY);var pay=Math.min(c.a,p.debt,p.cash);S.good();var pd0=pay>0&&!(await ask("b","💰",c.t,"Pay <b>RM"+pay+"</b> of your debt from your cash, or keep the cash?","💸 Pay RM"+pay,"Keep cash"));if(pd0)pay=0;
+  p.debt-=pay;p.cash-=pay;render("");rec(p,"💰 "+c.t+(pd0?" (kept cash)":""),s0);
+  if(!pd0)await show("b","💰",c.t,pay>0?"You repay <b>RM"+pay+"</b> of your debt"+(pay<c.a?" (limited by your cash or remaining debt)":"")+".":"No cash or debt to repay this time.","Nice!")}
+ else if(q=="g"){var c=draw("g",CHAL);S.chal();var t="";
+  if(c.k=="r"){p.cash+=c.a;t="Add <b>RM"+c.a+"</b> to your cash!"}
+  else if(c.k=="l"){var l=Math.min(c.a,p.cash);p.cash-=l;t="You lose <b>RM"+l+"</b> cash."}
+  else{var pd=Math.min(c.a,p.cash);if(pd>0&&!(await ask("g","⚡",c.t,"Expense of <b>RM"+c.a+"</b>. Pay with your cash, or add it to your debt?","💵 Pay RM"+pd+" cash","Add to debt")))pd=0;p.cash-=pd;p.debt+=c.a-pd;render("");t="Expense RM"+c.a+": paid RM"+pd+" in cash"+(c.a>pd?", RM"+(c.a-pd)+" added to debt.":".")}
+  rec(p,"⚡ "+c.t,s0);await show("g","⚡",c.t,t,"OK")}
+ else if(q!="s"){await special(p,q,s0)}
+ else{}
+ if(again&&!p.done){again=false;busy=false;return render("Second Chance! Roll again, "+p.n+"!")}again=false;
+ return nextTurn();
+}
+async function nextTurn(){
+ if(pl.every(function(x){return x.done}))return finish();
+ do{tn++;cur=tn%pl.length}while(pl[cur].done);
+ busy=false;render("Your turn, "+pl[cur].n+"!");
+ var q=pl[cur];
+ if(q.jail>0){q.jail--;busy=true;render("");var s0=snap(q);rec(q,"🚔 In jail: turn skipped",s0);await show("j","🚔","Still in Jail",q.e+" "+q.n+" misses this turn.","Skip turn");return nextTurn()}
+}
+async function special(p,q,s0){
+ var t,c;
+ if(q=="l"){var L=[["Free Cash Prize",100,"c"],["Mystery Gift Card",150,"c"],["Raffle Winner",200,"c"],["Grand Raffle Prize",300,"c"],["Debt Voucher",150,"d"],["Bank Fee Waiver",250,"d"],["Better luck next time",0,"n"]];c=L[Math.floor(Math.random()*L.length)];S.good();
+  if(c[2]=="c"){p.cash+=c[1];t="You win <b>RM"+c[1]+"</b> cash!"}
+  else if(c[2]=="d"){var w=Math.min(c[1],p.debt);p.debt-=w;t=w>0?"Your debt is cut by <b>RM"+w+"</b>!":"You have no debt left to cut. Great job!"}
+  else t="No prize this time. Better luck on your next spin!";
+  rec(p,"🍀 Lucky Draw: "+c[0],s0);render("");await show("l","🍀",c[0],t,"Nice!")}
+ else if(q=="k"){var pay=Math.min(500,p.debt);S.win();
+  var use=pay>0&&await ask("k","🎰","JACKPOT! RM500","You hit the jackpot! Use <b>RM"+pay+"</b> to pay down your debt, or keep all RM500 as cash?","💸 Pay RM"+pay+" debt","Keep cash");
+  if(use){p.debt-=pay;p.cash+=500-pay}else p.cash+=500;
+  rec(p,"🎰 Jackpot +RM500"+(use?" (RM"+pay+" paid to debt)":""),s0);render("");
+  await show("k","🎰","Jackpot!",use?"RM"+pay+" repaid"+(pay<500?", RM"+(500-pay)+" added to cash.":"."):"RM500 added to your cash.","Wow!")}
+ else if(q=="j"){var bail=p.cash>=100&&await ask("j","🚔","Jail Time","You landed in jail! Pay <b>RM100</b> bail to leave now, or serve time and skip your next turn?","💵 Pay RM100 bail","Serve time");
+  if(bail){p.cash-=100;t="You paid RM100 bail and walk free."}else{p.jail=1;t="You serve time and will miss your next turn."+(p.cash<100?" You can’t afford the RM100 bail.":"")}
+  rec(p,"🚔 Jail Time: "+(bail?"paid RM100 bail":"serving time (miss next turn)"),s0);render("");await show("j","🚔","Jail Time",t,"OK")}
+ else if(q=="f"){var E=[["Hospital Bill",400],["Major Car Repair",350],["Flood Damage",450],["Urgent Home Repair",300]];c=E[Math.floor(Math.random()*E.length)];S.debt();
+  var pd=Math.min(c[1],p.cash);if(pd>0&&!(await ask("f","🚨","Financial Emergency: "+c[0],"Big expense of <b>RM"+c[1]+"</b>! Pay with your cash, or add it to your debt?","💵 Pay RM"+pd+" cash","Add to debt")))pd=0;
+  p.cash-=pd;p.debt+=c[1]-pd;render("");rec(p,"🚨 Financial Emergency: "+c[0],s0);
+  await show("f","🚨",c[0],"Expense RM"+c[1]+": paid RM"+pd+" in cash"+(c[1]>pd?", RM"+(c[1]-pd)+" added to debt.":"."),"Ugh")}
+ else if(q=="x"){again=true;S.good();rec(p,"🔄 Second Chance: roll again",s0);await show("x","🔄","Second Chance","Take another turn! Roll again right away.","Roll again!")}
+}
+async function finish(){
+ var r=pl.slice().sort(function(a,b){return a.debt-b.debt||b.cash-a.cash});
+ S.win();for(var k=0;k<40;k++){var f=document.createElement("div");f.className="fx";f.textContent=["🎉","💰","⭐","🪙"][k%4];f.style.left=Math.random()*100+"vw";f.style.animationDelay=Math.random()*2+"s";document.body.appendChild(f);setTimeout(function(x){x.remove()},6000,f)}
+ var tie=r.length>1&&r[0].debt==r[1].debt&&r[0].cash==r[1].cash;
+ var list=r.map(function(x,i){return (i+1)+". "+x.e+" "+x.n+" – debt RM"+x.debt+", cash RM"+x.cash}).join("<br>");
+ var v=await ask("s","🏆",tie?"It’s a shared win!":r[0].e+" "+r[0].n+" escaped!",list,"📒 View records","Play again");
+ if(v){over=true;openSheet("rec")}else location.reload();
+}
+</script>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+(function(){
+  var onlineHost=false, onlineGuest=false, peer=null, peers=[], localSlot=0, roomCode="";
+  var originalRender=window.render;
+  var onlineBox=document.createElement("div");
+  onlineBox.className="panel";
+  onlineBox.style.marginTop="12px";
+  onlineBox.innerHTML='<b>🌐 Online Multiplayer</b><p class="rules">Play with 2–4 people on different devices. The host creates a room and shares its code.</p><div class="row"><button id="makeRoom" style="flex:1">Create room (Host)</button></div><div class="row"><input id="roomInput" maxlength="6" placeholder="Enter 6-character room code"><button id="joinRoom">Join</button></div><div id="netStatus" class="log">Not connected.</div>';
+  var setup=document.getElementById("setup");
+  setup.appendChild(onlineBox);
+  var go=document.getElementById("go");
+  var oldGo=go.onclick;
+  go.onclick=function(){
+    if(onlineHost && peers.length < np-1){
+      document.getElementById("netStatus").textContent="Waiting for "+(np-1-peers.length)+" more player(s) to join.";
+      return;
+    }
+    if(onlineGuest){return;}
+    oldGo();
+  };
+  function status(t){document.getElementById("netStatus").textContent=t;}
+  function send(c,m){try{if(c&&c.open)c.send(m);}catch(e){}}
+  function statePacket(){
+    return {pl:pl,led:led,cur:cur,rnd:rnd,rounds:rounds,np:np,tn:tn,over:over,again:again};
+  }
+  function broadcast(){
+    if(!onlineHost)return;
+    var packet={type:"STATE",state:statePacket()};
+    peers.forEach(function(c){send(c,packet);});
+  }
+  function acceptConnection(c){
+    c.on("data",function(m){
+      if(!m)return;
+      if(m.type==="JOIN"){
+        var used=[0];
+        peers.forEach(function(x){if(x._slot!==undefined)used.push(x._slot);});
+        var slot=1;while(used.indexOf(slot)>=0&&slot<np)slot++;
+        if(slot>=np){send(c,{type:"FULL"});c.close();return;}
+        c._slot=slot;
+        var nm=(m.name||("Player "+(slot+1))).toString().slice(0,12);
+        var field=document.getElementById("n"+slot);
+        if(field)field.value=nm;
+        send(c,{type:"SLOT",slot:slot,name:nm});
+        status("Room "+roomCode+" · "+peers.length+"/"+(np-1)+" guest(s) connected.");
+        broadcast();
+      } else if(m.type==="ROLL" && onlineHost && m.slot===cur && !busy){
+        roll();
+      }
+    });
+    c.on("close",function(){
+      peers=peers.filter(function(x){return x!==c;});
+      if(onlineHost)status("A player disconnected. "+peers.length+"/"+(np-1)+" guest(s) remain connected.");
+    });
+  }
+  document.getElementById("makeRoom").onclick=function(){
+    if(!window.Peer){status("Online connection library is loading. Try again in a moment.");return;}
+    if(peer){status("A room connection is already active.");return;}
+    onlineHost=true;onlineGuest=false;
+    np=Math.max(2,Math.min(4,np));
+    roomCode=Math.random().toString(36).slice(2,8).toUpperCase();
+    peer=new Peer("debttrap-"+roomCode.toLowerCase());
+    status("Creating room…");
+    peer.on("open",function(){
+      status("Room code: "+roomCode+" · Share this code with "+(np-1)+" friend(s).");
+      document.getElementById("makeRoom").disabled=true;
+      document.getElementById("joinRoom").disabled=true;
+    });
+    peer.on("connection",function(c){
+      peers.push(c);acceptConnection(c);
+    });
+    peer.on("error",function(e){status("Connection error: "+e.type+". Try creating a new room.");});
+  };
+  document.getElementById("joinRoom").onclick=function(){
+    if(!window.Peer){status("Online connection library is loading. Try again in a moment.");return;}
+    if(peer){status("Already connected or connecting.");return;}
+    roomCode=(document.getElementById("roomInput").value||"").trim().toUpperCase();
+    if(!/^[A-Z0-9]{6}$/.test(roomCode)){status("Enter the 6-character room code.");return;}
+    onlineGuest=true;onlineHost=false;
+    peer=new Peer();
+    status("Connecting to room "+roomCode+"…");
+    peer.on("open",function(){
+      var c=peer.connect("debttrap-"+roomCode.toLowerCase(),{reliable:true});
+      peers=[c];
+      c.on("open",function(){
+        var nm=prompt("Your player name?")||"Guest";
+        send(c,{type:"JOIN",name:nm});
+        status("Connected. Waiting for the host to start the game…");
+        setup.innerHTML='<b>🌐 Connected to room '+roomCode+'</b><p class="rules">You are connected. The host will start the game after all players have joined. Keep this page open.</p><div id="netStatus" class="log">Waiting for host…</div>';
+      });
+      c.on("data",function(m){
+        if(!m)return;
+        if(m.type==="FULL"){status("This room is full.");return;}
+        if(m.type==="SLOT"){localSlot=m.slot;status("Joined as "+m.name+". Waiting for the host…");}
+        if(m.type==="STATE")applyState(m.state);
+      });
+      c.on("close",function(){status("Disconnected from the host.");});
+    });
+    peer.on("error",function(e){status("Could not join: "+e.type+". Check the code and try again.");});
+  };
+  function applyState(s){
+    if(!onlineGuest||!s)return;
+    pl=s.pl||[];led=s.led||[];cur=s.cur||0;rnd=s.rnd||1;rounds=s.rounds||1;np=s.np||pl.length;tn=s.tn||0;over=!!s.over;again=!!s.again;
+    document.getElementById("setup").classList.add("hide");
+    document.getElementById("career").classList.add("hide");
+    document.getElementById("game").classList.remove("hide");
+    if(pl.length){
+      render("Online game · "+(pl[cur]&&pl[cur].n?pl[cur].n+"'s turn":""));
+      var b=document.getElementById("rollb");
+      if(b){
+        b.disabled=(cur!==localSlot)||busy;
+        b.textContent=(cur===localSlot)?"ROLL!":"Waiting for "+(pl[cur]?pl[cur].n:"player")+"…";
+        b.onclick=function(){if(cur===localSlot)send(peers[0],{type:"ROLL",slot:localSlot});};
+        var d=document.getElementById("die");if(d)d.onclick=b.onclick;
+      }
+    }
+  }
+  window.render=function(msg,face){
+    originalRender(msg,face);
+    if(onlineHost){
+      var rb=document.getElementById("rollb");
+      if(rb && cur!==0)rb.disabled=true;
+      broadcast();
+    }
+    if(onlineGuest && pl.length){
+      var b=document.getElementById("rollb");
+      if(b){
+        b.disabled=(cur!==localSlot)||busy;
+        b.textContent=(cur===localSlot)?"ROLL!":"Waiting for "+(pl[cur]?pl[cur].n:"player")+"…";
+        b.onclick=function(){if(cur===localSlot)send(peers[0],{type:"ROLL",slot:localSlot});};
+        var d=document.getElementById("die");if(d)d.onclick=b.onclick;
+      }
+    }
+  };
+})();
+</script>
+
+</body>
+</html>
+
+</body></html>
